@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { createBrowserRouter } from 'react-router-dom';
+import { createHashRouter } from 'react-router-dom';
 import { App } from './App';
 import { DashboardPage } from '@/pages/DashboardPage';
 import { TablePage } from '@/pages/TablePage';
@@ -23,7 +23,9 @@ function CubeFallback() {
   );
 }
 
-export const router = createBrowserRouter([
+// Hash-based routing so deep links (e.g. /#/cube) work on GitHub Pages, which
+// serves only static files and can't fall back to index.html for SPA paths.
+export const router = createHashRouter([
   {
     path: '/',
     element: <App />,

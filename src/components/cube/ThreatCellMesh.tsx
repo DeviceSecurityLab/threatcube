@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
-import type { ThreeEvent } from '@react-three/fiber';
-import { AdditiveBlending, type Mesh } from 'three';
+import { useFrame, type ThreeEvent } from '@react-three/fiber';
+import { AdditiveBlending, type Mesh, type MeshPhysicalMaterial } from 'three';
 import type { ThreatCell } from '@/domain/types';
 import { RISK_COLORS, riskScoreToSize, statusToOpacity } from '@/domain/risk';
 
@@ -22,6 +22,7 @@ export function ThreatCellMesh({
   onSelect,
 }: ThreatCellMeshProps) {
   const ref = useRef<Mesh>(null);
+  const matRef = useRef<MeshPhysicalMaterial>(null);
   const [hovered, setHovered] = useState(false);
 
   const size = riskScoreToSize(cell.riskScore, cell.riskLevel);
@@ -35,6 +36,19 @@ export function ThreatCellMesh({
   const active = selected || hovered;
   const isHot = cell.riskLevel === 'high' || cell.riskLevel === 'critical';
   const scale = active ? size * 1.18 : size;
+
+  // Pulse the emissive glow of hot cells so they read as "alive" hotspots.
+  const baseEmissive = active ? 0.7 : isHot ? 0.35 : 0.12;
+  useFrame((state) => {
+    if (!matRef.current) return;
+    if (active || isHot) {
+      const speed = cell.riskLevel === 'critical' ? 4.2 : 3.0;
+      const pulse = (Math.sin(state.clock.elapsedTime * speed) + 1) / 2; // 0..1
+      matRef.current.emissiveIntensity = baseEmissive + pulse * (active ? 0.5 : isHot ? 0.45 : 0);
+    } else {
+      matRef.current.emissiveIntensity = baseEmissive;
+    }
+  });
 
   const Geometry = () =>
     isSphere ? <sphereGeometry args={[0.55, 22, 22]} /> : <boxGeometry args={[0.92, 0.92, 0.92]} />;
@@ -78,14 +92,28 @@ export function ThreatCellMesh({
         }}
       >
         <Geometry />
-        <meshStandardMaterial
+        <meshPhysicalMaterial
+          ref={matRef}
           color={color}
           transparent
           opacity={opacity}
           emissive={color}
-          emissiveIntensity={active ? 0.7 : isHot ? 0.3 : 0.12}
-          roughness={0.35}
-          metalness={0.15}
+          emissiveIntensity={baseEmissive}
+          roughness={0.06}
+          metalness={0}
+          transmission={0.45}
+          thickness={1.1}
+          ior={1.5}
+          clearcoat={1}
+          clearcoatRoughness={0.05}
+          reflectivity={0.6}
+          specularIntensity={1}
+          iridescence={0.7}
+          iridescenceIOR={1.3}
+          iridescenceThicknessRange={[120, 420]}
+          envMapIntensity={1.8}
+          attenuationColor={color}
+          attenuationDistance={1.2}
         />
       </mesh>
 

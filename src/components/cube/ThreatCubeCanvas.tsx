@@ -12,6 +12,7 @@ import { CameraControls } from './CameraControls';
 import { CubeLegend } from './CubeLegend';
 import { CubeFrame } from './CubeFrame';
 import { CellGuides } from './CellGuides';
+import { ReflectionEnvironment, AmbientSparkles, Background, FloatingGroup } from './SceneFx';
 import { computeBounds, cellPosition } from './layout';
 import { EmptyState } from '@/components/ui/PageHeader';
 
@@ -29,6 +30,8 @@ export function ThreatCubeCanvas() {
   const [hover, setHover] = useState<HoverState | null>(null);
   const [showLabels, setShowLabels] = useState(true);
   const [showGrid, setShowGrid] = useState(true);
+  const [showLegend, setShowLegend] = useState(false);
+  const [spin, setSpin] = useState(true);
   const [resetKey, setResetKey] = useState(0);
 
   const lookup = useMemo(() => buildLookup(assets, interfaces), [assets, interfaces]);
@@ -71,13 +74,19 @@ export function ThreatCubeCanvas() {
   const focusId = hover?.cell.id ?? null;
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-xl border border-slate-800 bg-[radial-gradient(ellipse_at_50%_30%,#0b1220_0%,#020617_70%)]">
+    <div className="relative h-full w-full overflow-hidden rounded-xl border border-slate-800 bg-[radial-gradient(ellipse_at_72%_18%,rgba(76,29,149,0.45)_0%,transparent_42%),radial-gradient(ellipse_at_25%_82%,rgba(12,74,110,0.5)_0%,transparent_48%),radial-gradient(ellipse_at_50%_40%,#0b1220_0%,#020617_78%)]">
       <div className="absolute right-3 top-3 z-10 flex gap-1.5">
         <ToolbarButton active={showLabels} onClick={() => setShowLabels((v) => !v)}>
           Labels
         </ToolbarButton>
         <ToolbarButton active={showGrid} onClick={() => setShowGrid((v) => !v)}>
           Frame
+        </ToolbarButton>
+        <ToolbarButton active={showLegend} onClick={() => setShowLegend((v) => !v)}>
+          Legend
+        </ToolbarButton>
+        <ToolbarButton active={spin} onClick={() => setSpin((v) => !v)}>
+          Spin
         </ToolbarButton>
         <ToolbarButton onClick={() => setResetKey((k) => k + 1)}>Reset camera</ToolbarButton>
       </div>
@@ -93,17 +102,22 @@ export function ThreatCubeCanvas() {
         />
       ) : (
         <Canvas
-          camera={{ position: [bounds.span * 1.15, bounds.span * 0.9, bounds.span * 1.35], fov: 42 }}
+          camera={{ position: [bounds.span * 0.6, bounds.span * 0.48, bounds.span * 0.72], fov: 40 }}
           dpr={[1, 2]}
           gl={{ antialias: true }}
         >
-          <fog attach="fog" args={['#020617', bounds.span * 1.5, bounds.span * 3.4]} />
+          <fog attach="fog" args={['#020617', bounds.span * 0.9, bounds.span * 6]} />
           <hemisphereLight args={['#cdd7ff', '#0b1220', 0.7]} />
           <ambientLight intensity={0.35} />
           <directionalLight position={[14, 20, 12]} intensity={1.0} />
           <directionalLight position={[-12, 6, -10]} intensity={0.35} color="#8ab4ff" />
+          <ReflectionEnvironment />
+          <Background bounds={bounds} />
+          <AmbientSparkles bounds={bounds} />
 
-          <group position={[-bounds.center[0], -bounds.center[1], -bounds.center[2]]}>
+          <FloatingGroup
+            position={[-bounds.center[0], -bounds.center[1], -bounds.center[2]]}
+          >
             {showGrid && <CubeFrame bounds={bounds} />}
 
             <ContactShadows
@@ -161,13 +175,13 @@ export function ThreatCubeCanvas() {
                 onPickStride={(s) => setFilters({ stride: [s] })}
               />
             )}
-          </group>
+          </FloatingGroup>
 
-          <CameraControls resetKey={resetKey} />
+          <CameraControls resetKey={resetKey} autoRotate={spin} />
         </Canvas>
       )}
 
-      <CubeLegend />
+      {showLegend && <CubeLegend />}
 
       {hover && (
         <div

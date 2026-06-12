@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
 export default defineConfig({
+  // Served at the root of the custom domain (cube.osamusic.org), so base = '/'.
   plugins: [react()],
   resolve: {
     alias: {

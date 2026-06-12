@@ -1,5 +1,5 @@
 import { Text } from '@react-three/drei';
-import { STRIDE_CATEGORIES, STRIDE_LABELS } from '@/domain/stride';
+import { STRIDE_CATEGORIES, STRIDE_SHORT } from '@/domain/stride';
 import type { StrideCategory } from '@/domain/types';
 import { SPACING, type CubeBounds } from './layout';
 
@@ -97,26 +97,28 @@ export function AxisLabels({
         INTERFACES ▸
       </Text>
 
-      {/* Z axis — STRIDE: along the left-floor edge, standing on the left wall */}
+      {/* Z axis — STRIDE: fixed 6 categories shown as compact S/T/R/I/D/E letters
+          (full names live in the legend & hover card) to keep the axis legible. */}
       {strides.map((s) => {
         const zi = STRIDE_CATEGORIES.indexOf(s);
         return (
           <Text
             key={s}
-            position={[minX - 0.3, minY + 0.5, zi * SPACING]}
+            position={[minX - 0.35, minY + 0.5, zi * SPACING]}
             rotation={[0, Math.PI / 2, 0]}
-            fontSize={0.33}
+            fontSize={0.62}
             color="#fca5a5"
             anchorX="left"
             anchorY="middle"
-            {...OUTLINE}
+            outlineWidth={0.03}
+            outlineColor="#020617"
             {...hoverCursor}
             onClick={(e) => {
               e.stopPropagation();
               onPickStride(s);
             }}
           >
-            {STRIDE_LABELS[s]}
+            {STRIDE_SHORT[s]}
           </Text>
         );
       })}

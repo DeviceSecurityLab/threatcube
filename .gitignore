@@ -8,3 +8,6 @@ coverage
 .vite
 .playwright-mcp/
 *.tsbuildinfo
+
+# Local Claude Code agent state
+.claude/

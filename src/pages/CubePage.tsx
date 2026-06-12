@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useProjectStore } from '@/store/useProjectStore';
 import { PageHeader, EmptyState } from '@/components/ui/PageHeader';
@@ -9,8 +9,15 @@ import { ThreatCellEditor } from '@/components/editor/ThreatCellEditor';
 export function CubePage() {
   const cells = useProjectStore((s) => s.cells);
   const filters = useProjectStore((s) => s.filters);
+  const selectedCellId = useProjectStore((s) => s.selectedCellId);
   const navigate = useNavigate();
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const [showEditor, setShowEditor] = useState(true);
+
+  // Selecting a cell should reveal the editor if it was collapsed for more cube room.
+  useEffect(() => {
+    if (selectedCellId) setShowEditor(true);
+  }, [selectedCellId]);
 
   const activeCount =
     filters.stride.length + filters.risk.length + filters.status.length;
@@ -53,6 +60,15 @@ export function CubePage() {
                   </span>
                 )}
               </button>
+              <button
+                className={`tc-btn-ghost hidden shrink-0 lg:inline-flex ${
+                  showEditor ? 'border-violet-600/60 text-violet-200' : ''
+                }`}
+                onClick={() => setShowEditor((v) => !v)}
+                title={showEditor ? 'Hide the side panel to widen the cube' : 'Show the cell editor'}
+              >
+                {showEditor ? 'Hide panel' : 'Show panel'}
+              </button>
             </div>
             {showAdvanced && (
               <div className="mt-3 rounded-lg border border-slate-800 bg-slate-900/40 p-3">
@@ -63,12 +79,14 @@ export function CubePage() {
 
           {/* Cube + editor fill the remaining height */}
           <div className="flex min-h-0 flex-1 gap-0">
-            <div className="min-h-0 min-w-0 flex-1 p-3">
+            <div className="min-h-0 min-w-0 flex-1 p-2">
               <ThreatCubeCanvas />
             </div>
-            <aside className="hidden w-[360px] shrink-0 overflow-hidden border-l border-slate-800 bg-slate-900/40 lg:flex lg:flex-col">
-              <ThreatCellEditor />
-            </aside>
+            {showEditor && (
+              <aside className="hidden w-[340px] shrink-0 overflow-hidden border-l border-slate-800 bg-slate-900/40 lg:flex lg:flex-col">
+                <ThreatCellEditor />
+              </aside>
+            )}
           </div>
         </div>
       )}
