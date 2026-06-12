@@ -72,22 +72,22 @@ export function InterfacesPage() {
   return (
     <div>
       <PageHeader
-        title="Interfaces / Data Flows"
+        title="Surfaces / Data Flows"
         subtitle={`${interfaces.length} registered`}
         actions={
           <button className="tc-btn-primary" onClick={openNew}>
-            + New interface
+            + New surface
           </button>
         }
       />
 
       {interfaces.length === 0 ? (
         <EmptyState
-          title="No interfaces yet"
-          message="Register the interfaces and data flows through which assets are exposed."
+          title="No surfaces yet"
+          message="Register the surfaces and data flows through which assets are exposed."
           action={
             <button className="tc-btn-primary" onClick={openNew}>
-              + New interface
+              + New surface
             </button>
           }
         />
@@ -150,7 +150,7 @@ export function InterfacesPage() {
 
       <Modal
         open={!!form}
-        title={form?.id ? 'Edit interface' : 'New interface'}
+        title={form?.id ? 'Edit surface' : 'New surface'}
         onClose={() => setForm(null)}
         size="lg"
         footer={
@@ -248,7 +248,7 @@ export function InterfacesPage() {
 
       <ConfirmDialog
         open={!!toDelete}
-        title="Delete interface"
+        title="Delete surface"
         danger
         confirmLabel="Delete"
         message={

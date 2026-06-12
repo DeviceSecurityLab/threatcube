@@ -31,7 +31,7 @@ export function exportMarkdown(snapshot: ProjectSnapshot): string {
   lines.push(`## Summary`);
   lines.push('');
   lines.push(`- Assets: ${snapshot.assets.length}`);
-  lines.push(`- Interfaces: ${snapshot.interfaces.length}`);
+  lines.push(`- Surfaces: ${snapshot.interfaces.length}`);
   lines.push(`- Threat cells: ${snapshot.cells.length}`);
   lines.push(`- High/Critical risks: ${summary.highOrCritical}`);
   lines.push(`- Not assessed: ${summary.byRisk.not_assessed}`);
@@ -48,7 +48,7 @@ export function exportMarkdown(snapshot: ProjectSnapshot): string {
   if (highRisks.length === 0) {
     lines.push('_No high or critical risks recorded._');
   } else {
-    lines.push(`| Asset | Interface | STRIDE | Risk | Status | Threat |`);
+    lines.push(`| Asset | Surface | STRIDE | Risk | Status | Threat |`);
     lines.push(`|---|---|---|---|---|---|`);
     for (const c of highRisks) {
       const n = name(c);

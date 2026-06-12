@@ -40,7 +40,7 @@ describe('exportCsv', () => {
   it('has a header row and one row per cell', () => {
     const csv = exportCsv(snapshot);
     const lines = csv.split('\r\n');
-    expect(lines[0]).toContain('Asset,Interface,STRIDE');
+    expect(lines[0]).toContain('Asset,Surface,STRIDE');
     expect(lines.length).toBe(snapshot.cells.length + 1);
   });
 
@@ -64,7 +64,7 @@ describe('exportMarkdown', () => {
     expect(md).toContain('# ThreatCube Report');
     expect(md).toContain(`- Assets: ${snapshot.assets.length}`);
     expect(md).toContain('## High and Critical Risks');
-    expect(md).toContain('| Asset | Interface | STRIDE | Risk | Status | Threat |');
+    expect(md).toContain('| Asset | Surface | STRIDE | Risk | Status | Threat |');
   });
 
   it('renders detailed threat sections for assessed cells', () => {

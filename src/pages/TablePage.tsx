@@ -17,7 +17,7 @@ export function TablePage() {
       {cells.length === 0 ? (
         <EmptyState
           title="No threat cells yet"
-          message="Create relations between assets and interfaces to populate the table."
+          message="Create relations between assets and surfaces to populate the table."
           action={
             <button className="tc-btn-primary" onClick={() => navigate('/relations')}>
               Go to Relations

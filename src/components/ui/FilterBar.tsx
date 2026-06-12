@@ -40,7 +40,7 @@ export function FilterBar({ showChips = true }: { showChips?: boolean }) {
           value=""
           onChange={(e) => e.target.value && setFilters({ interfaceIds: [e.target.value] })}
         >
-          <option value="">Filter by interface…</option>
+          <option value="">Filter by surface…</option>
           {interfaces.map((i) => (
             <option key={i.id} value={i.id}>
               {i.name}

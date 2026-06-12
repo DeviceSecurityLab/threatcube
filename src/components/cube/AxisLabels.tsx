@@ -94,7 +94,7 @@ export function AxisLabels({
         anchorX="center"
         {...OUTLINE}
       >
-        INTERFACES ▸
+        SURFACES ▸
       </Text>
 
       {/* Z axis — STRIDE: fixed 6 categories shown as compact S/T/R/I/D/E letters

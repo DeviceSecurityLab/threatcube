@@ -5,7 +5,7 @@ const NAV = [
   { to: '/cube', label: 'Threat Cube', icon: '◰' },
   { to: '/table', label: 'Table', icon: '▤' },
   { to: '/assets', label: 'Assets', icon: '◆' },
-  { to: '/interfaces', label: 'Interfaces', icon: '⇄' },
+  { to: '/interfaces', label: 'Surfaces', icon: '⇄' },
   { to: '/relations', label: 'Relations', icon: '⛓' },
   { to: '/export', label: 'Export', icon: '⤓' },
 ];

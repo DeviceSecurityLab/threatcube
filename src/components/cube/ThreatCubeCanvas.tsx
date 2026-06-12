@@ -199,7 +199,7 @@ export function ThreatCubeCanvas() {
             {RISK_LABELS[hover.cell.riskLevel]} · {STATUS_LABELS[hover.cell.status]}
           </div>
           <Row label="Asset" value={lookup.assetName(hover.cell.assetId)} />
-          <Row label="Interface" value={lookup.ifaceName(hover.cell.interfaceId)} />
+          <Row label="Surface" value={lookup.ifaceName(hover.cell.interfaceId)} />
           <Row label="STRIDE" value={STRIDE_LABELS[hover.cell.stride]} />
           <Row label="Title" value={hover.cell.title || '—'} />
         </div>

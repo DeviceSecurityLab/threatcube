@@ -156,7 +156,7 @@ export function ExportPage() {
         title="Reset to empty project"
         danger
         confirmLabel="Reset"
-        message="This permanently deletes all assets, interfaces, relations, and threat cells. Continue?"
+        message="This permanently deletes all assets, surfaces, relations, and threat cells. Continue?"
         onCancel={() => setConfirm(null)}
         onConfirm={async () => {
           await resetProject();

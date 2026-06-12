@@ -4,7 +4,7 @@ import { RISK_LABELS, STATUS_LABELS } from '@/domain/risk';
 
 const CSV_COLUMNS = [
   'Asset',
-  'Interface',
+  'Surface',
   'STRIDE',
   'Title',
   'Risk',

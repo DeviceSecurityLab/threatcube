@@ -20,7 +20,7 @@ export function buildLookup(assets: Asset[], interfaces: InterfaceFlow[]): CellL
     assetById,
     ifaceById,
     assetName: (id) => assetById.get(id)?.name ?? 'Unknown asset',
-    ifaceName: (id) => ifaceById.get(id)?.name ?? 'Unknown interface',
+    ifaceName: (id) => ifaceById.get(id)?.name ?? 'Unknown surface',
   };
 }
 

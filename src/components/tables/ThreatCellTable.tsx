@@ -45,7 +45,7 @@ export function ThreatCellTable() {
           <thead className="sticky top-0 z-10 bg-slate-900 text-left text-xs uppercase tracking-wide text-slate-400">
             <tr>
               <Th onClick={() => toggleSort('asset')}>Asset{arrow('asset')}</Th>
-              <Th onClick={() => toggleSort('interface')}>Interface{arrow('interface')}</Th>
+              <Th onClick={() => toggleSort('interface')}>Surface{arrow('interface')}</Th>
               <Th onClick={() => toggleSort('stride')}>STRIDE{arrow('stride')}</Th>
               <th className="px-3 py-2.5">Title</th>
               <Th onClick={() => toggleSort('risk')}>Risk{arrow('risk')}</Th>

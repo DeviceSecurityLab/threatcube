@@ -64,7 +64,7 @@ export function DashboardPage() {
         <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           <StatCard label="Assets" value={assets.length} onClick={() => navigate('/assets')} />
           <StatCard
-            label="Interfaces"
+            label="Surfaces"
             value={interfaces.length}
             onClick={() => navigate('/interfaces')}
           />

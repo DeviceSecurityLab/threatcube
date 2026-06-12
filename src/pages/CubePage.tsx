@@ -26,13 +26,13 @@ export function CubePage() {
     <div className="flex h-full flex-col">
       <PageHeader
         title="Threat Cube"
-        subtitle="Asset × Interface × STRIDE · color = risk · size = score · click axes to filter"
+        subtitle="Asset × Surface × STRIDE · color = risk · size = score · click axes to filter"
       />
 
       {cells.length === 0 ? (
         <EmptyState
           title="No threat cells yet"
-          message="Create relations between assets and interfaces to populate the cube."
+          message="Create relations between assets and surfaces to populate the cube."
           action={
             <button className="tc-btn-primary" onClick={() => navigate('/relations')}>
               Go to Relations

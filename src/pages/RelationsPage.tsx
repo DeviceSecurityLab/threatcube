@@ -54,7 +54,7 @@ export function RelationsPage() {
     <div>
       <PageHeader
         title="Relationships"
-        subtitle="Connect an asset to an interface — six STRIDE cells are generated automatically."
+        subtitle="Connect an asset to a surface — six STRIDE cells are generated automatically."
         actions={
           <button className="tc-btn-primary" onClick={openNew} disabled={!canCreate}>
             + New relation
@@ -64,15 +64,15 @@ export function RelationsPage() {
 
       {!canCreate ? (
         <EmptyState
-          title="Add assets and interfaces first"
-          message="You need at least one asset and one interface before you can connect them."
+          title="Add assets and surfaces first"
+          message="You need at least one asset and one surface before you can connect them."
           action={
             <div className="flex gap-2">
               <button className="tc-btn-ghost" onClick={() => navigate('/assets')}>
                 Go to Assets
               </button>
               <button className="tc-btn-ghost" onClick={() => navigate('/interfaces')}>
-                Go to Interfaces
+                Go to Surfaces
               </button>
             </div>
           }
@@ -80,7 +80,7 @@ export function RelationsPage() {
       ) : relations.length === 0 ? (
         <EmptyState
           title="No relations yet"
-          message="Connect an asset to an interface to generate its STRIDE threat cells."
+          message="Connect an asset to a surface to generate its STRIDE threat cells."
           action={
             <button className="tc-btn-primary" onClick={openNew}>
               + New relation
@@ -94,7 +94,7 @@ export function RelationsPage() {
               <thead className="bg-slate-900/60 text-left text-xs uppercase tracking-wide text-slate-400">
                 <tr>
                   <th className="px-4 py-2.5">Asset</th>
-                  <th className="px-4 py-2.5">Interface</th>
+                  <th className="px-4 py-2.5">Surface</th>
                   <th className="px-4 py-2.5">Interaction</th>
                   <th className="px-4 py-2.5">Description</th>
                   <th className="px-4 py-2.5">Cells</th>
@@ -169,7 +169,7 @@ export function RelationsPage() {
               </select>
             </div>
             <div>
-              <label className="tc-label">Interface</label>
+              <label className="tc-label">Surface</label>
               <select
                 className="tc-input"
                 value={form.interfaceId}
