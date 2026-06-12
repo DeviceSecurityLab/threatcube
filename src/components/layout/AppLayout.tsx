@@ -50,6 +50,9 @@ export function AppLayout() {
           Local-first · IndexedDB
           <br />
           See threats Excel cannot show.
+          <div className="mt-2 border-t border-slate-800 pt-2 text-slate-600">
+            © {new Date().getFullYear()} DeviceSecurityLab. All rights reserved.
+          </div>
         </div>
       </aside>
 
