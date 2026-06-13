@@ -1,4 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import { useProjectStore } from '@/store/useProjectStore';
+import { SEED_PROJECT_ID } from '@/domain/seedData';
 
 const NAV = [
   { to: '/', label: 'Dashboard', icon: '◧', end: true },
@@ -11,6 +13,8 @@ const NAV = [
 ];
 
 export function AppLayout() {
+  const isSample = useProjectStore((s) => s.meta?.id === SEED_PROJECT_ID);
+
   return (
     <div className="flex h-full min-h-screen bg-slate-950">
       <aside className="flex w-56 shrink-0 flex-col border-r border-slate-800 bg-slate-900/40">
@@ -25,6 +29,18 @@ export function AppLayout() {
             </div>
           </div>
         </div>
+
+        {isSample && (
+          <div className="mx-4 mb-1 flex items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1.5">
+            <span className="text-xs leading-none">🧪</span>
+            <span className="text-[11px] font-medium leading-tight text-amber-300">
+              Sample data
+              <span className="block text-[10px] font-normal text-amber-400/70">
+                Reset or import your own
+              </span>
+            </span>
+          </div>
+        )}
 
         <nav className="flex flex-1 flex-col gap-1 px-2 py-2">
           {NAV.map((item) => (

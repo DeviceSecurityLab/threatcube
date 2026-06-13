@@ -16,6 +16,9 @@ import { parseInteraction } from './risk';
 // Stable seed timestamp so the demo is deterministic.
 const SEED_TIME = '2026-01-01T00:00:00.000Z';
 
+/** Project id of the bundled sample. Used to flag the demo in the UI. */
+export const SEED_PROJECT_ID = 'project-seed';
+
 interface AssetSeed {
   key: string;
   name: string;
@@ -548,7 +551,7 @@ export function buildSeedSnapshot(): ProjectSnapshot {
 
   return {
     meta: {
-      id: 'project-seed',
+      id: SEED_PROJECT_ID,
       name: 'Embedded Medical Device Threat Model',
       description:
         'Network-connected endoscopic imaging processor / surgical imaging controller. Embedded Linux device used in a clinical environment and provisioned in a manufacturing line.',
