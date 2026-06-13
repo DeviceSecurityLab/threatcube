@@ -1,17 +1,55 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath, URL } from 'node:url';
 
+// Content-Security-Policy for the static build. ThreatCube is browser-only and
+// sends nothing anywhere, so we lock the origins down hard: scripts/styles/data
+// must come from 'self'. style-src allows 'unsafe-inline' because Tailwind and
+// three/drei inject style blocks; img/worker allow data:/blob: for canvas
+// textures and downloads. Injected only into the production HTML so the Vite
+// dev server's inline HMR client keeps working.
+// Note: frame-ancestors / X-Frame-Options can't be set via <meta>; configure
+// those at the hosting layer if clickjacking protection is required.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join('; ');
+
+function cspMeta(): Plugin {
+  return {
+    name: 'threatcube-csp-meta',
+    apply: 'build',
+    transformIndexHtml(html) {
+      return html.replace(
+        '</title>',
+        `</title>\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`,
+      );
+    },
+  };
+}
+
 export default defineConfig({
   // Served at the root of the custom domain (cube.osamusic.org), so base = '/'.
-  plugins: [react()],
+  plugins: [react(), cspMeta()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
   build: {
+    // Disable Vite's inline modulepreload polyfill so we can keep a strict
+    // script-src 'self' CSP with no inline-script hash. All target browsers
+    // support <link rel="modulepreload"> natively.
+    modulePreload: { polyfill: false },
     rollupOptions: {
       output: {
         manualChunks(id) {

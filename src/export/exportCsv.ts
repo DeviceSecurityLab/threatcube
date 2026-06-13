@@ -21,7 +21,14 @@ const CSV_COLUMNS = [
 
 function escapeCsv(value: string | number | undefined): string {
   if (value === undefined || value === null) return '';
-  const str = String(value);
+  let str = String(value);
+  // Neutralize spreadsheet formula injection: a cell whose text begins with
+  // =, +, -, @, tab, or CR is treated as a formula by Excel/Sheets/LibreOffice.
+  // Prefixing with a single quote forces it to be read as literal text.
+  // (OWASP CSV Injection.) The leading quote also forces RFC-4180 quoting below.
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`;
+  }
   if (/[",\n\r]/.test(str)) {
     return `"${str.replace(/"/g, '""')}"`;
   }
