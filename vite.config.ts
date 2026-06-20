@@ -7,13 +7,17 @@ import { fileURLToPath, URL } from 'node:url';
 // sends nothing anywhere, so we lock the origins down hard: scripts/styles/data
 // must come from 'self'. style-src allows 'unsafe-inline' because Tailwind and
 // three/drei inject style blocks; img/worker allow data:/blob: for canvas
-// textures and downloads. Injected only into the production HTML so the Vite
+// textures and downloads. script-src allows blob: because troika-three-text
+// (drei <Text>, used by the cube axis labels) runs a blob: worker that
+// importScripts() a second blob: URL — importScripts is governed by script-src,
+// so without blob: the worker fails to rehydrate and the cube hangs on load.
+// Injected only into the production HTML so the Vite
 // dev server's inline HMR client keeps working.
 // Note: frame-ancestors / X-Frame-Options can't be set via <meta>; configure
 // those at the hosting layer if clickjacking protection is required.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self'",
+  "script-src 'self' blob:",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
